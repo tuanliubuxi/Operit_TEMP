@@ -1,0 +1,21 @@
+# Build outputs
+android/app/build/
+android/.gradle/
+android/build/
+*.apk
+*.aab
+
+# Local machine paths (regenerated per machine)
+android/local.properties
+local.properties
+
+# Downloaded raylib source (CI fetches it fresh)
+raylib/
+
+# Gradle wrapper is committed; these are not
+android/.cxx/
+.cxx/
+
+# OS / editor noise
+.DS_Store
+*.swp
