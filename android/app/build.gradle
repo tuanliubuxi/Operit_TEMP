@@ -15,8 +15,7 @@ android {
 
         externalNativeBuild {
             ndkBuild {
-                // Build libbullet_survival.so via Android.mk / Application.mk
-                arguments "NDK_APPLICATION_MK=jni/Application.mk"
+                // No extra arguments; Android.mk + Application.mk are auto-detected
             }
         }
 
