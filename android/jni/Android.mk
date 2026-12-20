@@ -8,7 +8,7 @@ LOCAL_PATH := $(call my-dir)
 # ---------------------------------------------------------------------------
 include $(CLEAR_VARS)
 
-LOCAL_MODULE := android_native_app_glue
+LOCAL_MODULE := native_app_glue_local
 LOCAL_SRC_FILES := android_native_app_glue.c
 LOCAL_EXPORT_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_EXPORT_LDLIBS := -llog -landroid
@@ -58,7 +58,9 @@ LOCAL_C_INCLUDES := \
 
 LOCAL_CFLAGS := -DPLATFORM_ANDROID -DGRAPHICS_API_OPENGL_ES2 -std=gnu99 -O2
 
-LOCAL_STATIC_LIBRARIES := raylib android_native_app_glue
+LOCAL_STATIC_LIBRARIES := raylib native_app_glue_local
 LOCAL_LDLIBS := -llog -landroid -lEGL -lGLESv2 -lOpenSLES -lm
+# Force-keep the JNI entry point exported by the glue (may be gc'd otherwise)
+LOCAL_LDFLAGS := -Wl,--undefined=ANativeActivity_onCreate
 
 include $(BUILD_SHARED_LIBRARY)
