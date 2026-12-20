@@ -27,7 +27,7 @@ android {
 
     externalNativeBuild {
         ndkBuild {
-            path file('../../jni/Android.mk')
+            path file('../jni/Android.mk')
         }
     }
 
