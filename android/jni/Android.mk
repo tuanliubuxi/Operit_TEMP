@@ -31,9 +31,7 @@ LOCAL_SRC_FILES := \
     ../../raylib/src/raudio.c
 
 LOCAL_C_INCLUDES := \
-    ../../raylib/src \
-    ../../raylib/src/external \
-    ../../raylib/src/external/glfw/include
+    ../../raylib/src
 
 LOCAL_EXPORT_C_INCLUDES := ../../raylib/src
 
