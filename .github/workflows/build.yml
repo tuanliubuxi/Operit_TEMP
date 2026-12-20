@@ -19,13 +19,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
+      - name: Configure Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125"
+          # Use the SDK preinstalled on the GitHub-hosted runner
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+
+          # sdkmanager is preinstalled; find it
+          SDKMAN=$(command -v sdkmanager || true)
+          if [ -z "$SDKMAN" ]; then
+            SDKMAN=$(ls "$ANDROID_HOME/cmdline-tools/"*/bin/sdkmanager 2>/dev/null | head -1)
+          fi
+          echo "Using sdkmanager: $SDKMAN"
+          echo "SDKMAN=$SDKMAN" >> "$GITHUB_ENV"
+
+          # Accept all licenses non-interactively (feeds 'y' for every prompt)
+          yes | "$SDKMAN" --licenses > /dev/null 2>&1 || true
+
+          # Install the packages we need
+          "$SDKMAN" --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125" > /dev/null 2>&1
 
       - name: Fetch raylib 5.5
         run: |
